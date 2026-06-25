@@ -1,0 +1,98 @@
+/* Tokens y fondo compartidos — Inicio + Calculadora */
+:root,
+[data-theme="dark"] {
+  --app-bg: #060b14;
+  --app-surface: rgba(255, 255, 255, 0.04);
+  --app-surface-raised: rgba(255, 255, 255, 0.07);
+  --app-border: rgba(255, 255, 255, 0.08);
+  --app-text: #f0f4f8;
+  --app-muted: #94a3b8;
+  --app-primary: #3b82f6;
+  --app-primary-dark: #1d4ed8;
+  --app-primary-glow: rgba(59, 130, 246, 0.45);
+  --app-accent: #22d3ee;
+  --app-success: #22c55e;
+  --app-danger: #ef4444;
+  --app-danger-bg: rgba(239, 68, 68, 0.12);
+  --app-nav-bg: rgba(6, 11, 20, 0.72);
+  --app-radius: 12px;
+  --app-radius-lg: 20px;
+  --app-font: 'Inter', system-ui, sans-serif;
+  --app-mono: 'Consolas', 'Courier New', monospace;
+}
+
+[data-theme="light"] {
+  --app-bg: #f0f4fa;
+  --app-surface: rgba(255, 255, 255, 0.9);
+  --app-surface-raised: #ffffff;
+  --app-border: rgba(15, 23, 42, 0.1);
+  --app-text: #0f172a;
+  --app-muted: #64748b;
+  --app-primary: #2563eb;
+  --app-primary-dark: #1d4ed8;
+  --app-primary-glow: rgba(37, 99, 235, 0.25);
+  --app-accent: #0891b2;
+  --app-success: #16a34a;
+  --app-danger: #dc2626;
+  --app-danger-bg: #fef2f2;
+  --app-nav-bg: rgba(255, 255, 255, 0.88);
+}
+
+.app-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.app-bg__grid {
+  position: absolute;
+  inset: -50%;
+  background-image:
+    linear-gradient(var(--app-border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--app-border) 1px, transparent 1px);
+  background-size: 48px 48px;
+  opacity: 0.35;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 20%, black, transparent);
+  animation: appGridDrift 40s linear infinite;
+}
+
+@keyframes appGridDrift {
+  to { transform: translate(48px, 48px); }
+}
+
+.app-bg__glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.3;
+}
+
+.app-bg__glow--1 {
+  width: 480px;
+  height: 480px;
+  top: -100px;
+  right: -60px;
+  background: var(--app-primary);
+}
+
+.app-bg__glow--2 {
+  width: 360px;
+  height: 360px;
+  bottom: 5%;
+  left: -80px;
+  background: var(--app-accent);
+}
+
+.app-wrap {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-bg__grid { animation: none; }
+}

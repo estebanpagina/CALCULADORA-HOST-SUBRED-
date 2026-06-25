@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Calculadora de subredes Clase C — Sistemas de Davinson">
+  <title>Sistemas de Davinson — Calculadora de Subredes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="app-body">
+
+  <div class="app-bg" aria-hidden="true">
+    <div class="app-bg__grid"></div>
+    <div class="app-bg__glow app-bg__glow--1"></div>
+    <div class="app-bg__glow app-bg__glow--2"></div>
+  </div>
+
+  <div class="app-wrap">
+
+  <nav class="navbar">
+    <div class="container navbar__inner">
+      <a class="navbar__brand" href="index.html">
+        <span class="navbar__logo" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="28" height="28" rx="6" fill="currentColor" fill-opacity="0.15"/>
+            <path d="M7 10h6v6H7V10zm8 0h6v6h-6V10zM7 18h6v4H7v-4zm8 0h6v4h-6v-4z" fill="currentColor"/>
+          </svg>
+        </span>
+        <span>
+          <strong class="navbar__title">Sistemas de Davinson</strong>
+          <small class="navbar__tagline">Redes · Clase C</small>
+        </span>
+      </a>
+      <div class="navbar__actions">
+        <span class="badge badge--accent">Clase C</span>
+        <a href="index.html" class="btn btn--nav btn--sm">Inicio</a>
+        <button type="button" id="btnTheme" class="btn btn--theme" aria-label="Cambiar tema claro/oscuro">
+          <span class="theme-icon theme-icon--sun" aria-hidden="true">☀</span>
+          <span class="theme-icon theme-icon--moon" aria-hidden="true">☽</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <header class="page-header">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Ruta">
+        <a href="index.html">Inicio</a>
+        <span class="breadcrumb__sep">/</span>
+        <span class="breadcrumb__active">Calculadora</span>
+      </nav>
+      <p class="page-header__badge">
+        <span class="page-header__badge-dot"></span>
+        Ejercicio SENA — Clase C
+      </p>
+      <h1 class="page-header__title">Calculadora de <span>subredes</span></h1>
+      <p class="page-header__desc">
+        Red Clase C /24: escribes los datos, calculas y ves la máscara, el CIDR y la tabla.
+      </p>
+    </div>
+  </header>
+
+  <main class="container main-content">
+
+    <div class="row">
+
+      <div class="col col-lg-5">
+        <div class="card shadow-sm">
+          <div class="card-header">
+            <h2 class="card-header__title" id="input-title">Datos del ejercicio</h2>
+          </div>
+          <div class="card-body">
+
+            <fieldset class="mb-4">
+              <legend class="form-label fw-semibold">¿Qué sabes del ejercicio?</legend>
+              <div class="btn-group btn-group--block" role="radiogroup" aria-label="Modo de cálculo">
+                <label class="btn-group__item">
+                  <input type="radio" name="mode" value="hosts" checked>
+                  <span class="btn btn--outline-primary">Por Hosts</span>
+                </label>
+                <label class="btn-group__item">
+                  <input type="radio" name="mode" value="subnets">
+                  <span class="btn btn--outline-primary">Por Subredes</span>
+                </label>
+              </div>
+              <p class="form-text">Marca si te dan los hosts (equipos) o el número de subredes.</p>
+            </fieldset>
+
+            <div class="mb-3">
+              <label for="baseNetwork" class="form-label fw-semibold">Red base (Clase C)</label>
+              <input
+                type="text"
+                id="baseNetwork"
+                class="form-control"
+                value="192.168.1.0"
+                placeholder="192.168.1.0"
+                autocomplete="off"
+                spellcheck="false"
+              >
+              <div class="form-text">Clase C: primer octeto de 192 a 223. Ejemplo: 192.168.1.0</div>
+            </div>
+
+            <div class="mb-3">
+              <label for="mainInput" id="mainLabel" class="form-label fw-semibold">
+                Número de hosts (equipos)
+              </label>
+              <input
+                type="number"
+                id="mainInput"
+                class="form-control form-control-lg text-center"
+                min="1"
+                max="254"
+                placeholder="Ej: 24"
+                inputmode="numeric"
+              >
+            </div>
+
+            <div id="errorBox" class="alert alert-danger" role="alert" aria-live="polite" hidden>
+              <strong>Error:</strong> <span id="errorText"></span>
+            </div>
+
+            <div class="d-grid gap-2 d-sm-flex">
+              <button type="button" id="btnCalculate" class="btn btn-primary flex-fill">
+                Calcular
+              </button>
+              <button type="button" id="btnClear" class="btn btn-secondary">
+                Limpiar
+              </button>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <div class="col col-lg-7">
+        <div class="card shadow-sm">
+          <div class="card-header card-header--flex">
+            <h2 class="card-header__title" id="results-title">Resultados</h2>
+            <span class="badge badge--primary" id="resultsBadge" hidden>OK</span>
+          </div>
+          <div class="card-body">
+
+            <div id="resultsEmpty" class="empty-state">
+              <div class="empty-state__icon" aria-hidden="true">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <circle cx="12" cy="12" r="10"/>
+                  <path d="M12 8v4M12 16h.01"/>
+                </svg>
+              </div>
+              <p class="empty-state__text">Llena los datos de la izquierda y dale a <strong>Calcular</strong>.</p>
+            </div>
+
+            <div id="resultsPanel" class="row row--tight" hidden>
+              <div class="col col-6 col-md-3">
+                <div class="stat-card">
+                  <span class="stat-card__label">Bits de host</span>
+                  <span id="resBitsHost" class="stat-card__value">—</span>
+                </div>
+              </div>
+              <div class="col col-6 col-md-3">
+                <div class="stat-card stat-card--primary">
+                  <span class="stat-card__label">Bits de subred</span>
+                  <span id="resBitsSubnet" class="stat-card__value">—</span>
+                </div>
+              </div>
+              <div class="col col-6 col-md-3">
+                <div class="stat-card stat-card--success">
+                  <span class="stat-card__label">Subredes</span>
+                  <span id="resSubnets" class="stat-card__value">—</span>
+                </div>
+              </div>
+              <div class="col col-6 col-md-3">
+                <div class="stat-card stat-card--info">
+                  <span class="stat-card__label">Hosts / subred</span>
+                  <span id="resHostsPerSubnet" class="stat-card__value">—</span>
+                </div>
+              </div>
+              <div class="col col-12 col-md-6">
+                <div class="stat-card stat-card--wide">
+                  <span class="stat-card__label">Máscara de subred</span>
+                  <span id="resMask" class="stat-card__value stat-card__value--mono">—</span>
+                </div>
+              </div>
+              <div class="col col-12 col-md-6">
+                <div class="stat-card stat-card--wide">
+                  <span class="stat-card__label">Prefijo CIDR</span>
+                  <span id="resCidr" class="stat-card__value stat-card__value--mono">—</span>
+                </div>
+              </div>
+              <div class="col col-12">
+                <div class="stat-card stat-card--wide stat-card--muted">
+                  <span class="stat-card__label">Saltos</span>
+                  <span id="resSaltos" class="stat-card__value stat-card__value--mono">—</span>
+                </div>
+              </div>
+            </div>
+
+            <div id="formulaBox" class="formula-panel mt-3" hidden>
+              <div class="formula-panel__header" id="formulaHeader">Pasos del ejercicio (SENA)</div>
+              <pre id="formulaText" class="formula-panel__body"></pre>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <section id="subnetTableSection" class="card shadow-sm mt-4" hidden aria-labelledby="table-title">
+      <div class="card-header card-header--flex">
+        <h2 class="card-header__title" id="table-title">Tabla de subredes</h2>
+        <span id="tableCount" class="badge badge--secondary"></span>
+      </div>
+      <div class="card-body card-body--flush">
+        <div class="table-responsive">
+          <table class="table table-striped table-hover table-bordered" id="subnetTable">
+            <thead class="table-light">
+              <tr>
+                <th scope="col">#</th>
+                <th scope="col">Subred</th>
+                <th scope="col">IP de red</th>
+                <th scope="col">Primera IP</th>
+                <th scope="col">Última IP</th>
+                <th scope="col">Broadcast</th>
+              </tr>
+            </thead>
+            <tbody id="subnetTableBody"></tbody>
+          </table>
+        </div>
+        <nav id="tablePagination" class="table-pagination" aria-label="Paginación de subredes" hidden>
+          <button type="button" id="btnPageFirst" class="btn btn-secondary btn--sm" aria-label="Primera página">«</button>
+          <button type="button" id="btnPagePrev" class="btn btn-secondary btn--sm" aria-label="Página anterior">Anterior</button>
+          <span id="pageInfo" class="table-pagination__info">Página 1 de 1</span>
+          <button type="button" id="btnPageNext" class="btn btn-secondary btn--sm" aria-label="Página siguiente">Siguiente</button>
+          <button type="button" id="btnPageLast" class="btn btn-secondary btn--sm" aria-label="Última página">»</button>
+          <label class="table-pagination__jump">
+            <span class="table-pagination__jump-label">Ir a</span>
+            <input type="number" id="pageJump" class="form-control form-control--sm" min="1" value="1" aria-label="Número de página">
+          </label>
+        </nav>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Proyecto Sistemas de Davinson — TGO en Redes · 2026</p>
+    </div>
+  </footer>
+
+  </div><!-- .app-wrap -->
+
+  <script src="script.js"></script>
+</body>
+</html>

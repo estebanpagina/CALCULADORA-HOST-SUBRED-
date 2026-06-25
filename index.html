@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Calculadora de subredes Clase C — proyecto SENA de Davinson">
+  <title>Sistemas de Davinson — Inicio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="home.css">
+</head>
+<body class="home-body is-loading">
+
+  <!-- Intro animada (GIF en carpeta gif/) -->
+  <div id="splash" class="splash" aria-hidden="false" data-intro-src="gif/intro.gif" data-intro-duration="5000">
+    <div class="splash__backdrop"></div>
+    <div class="splash__content">
+      <div class="splash__loader" id="splashLoader" aria-hidden="true">
+        <span class="splash__ring"></span>
+        <span class="splash__ring splash__ring--delay"></span>
+      </div>
+      <img
+        id="splashGif"
+        class="splash__gif"
+        src="gif/intro.gif"
+        alt="Introducción Sistemas de Davinson"
+        width="480"
+        height="480"
+        decoding="async"
+      >
+      <p class="splash__brand">Sistemas de Davinson</p>
+    </div>
+    <button type="button" id="btnSkipIntro" class="splash__skip">
+      Entrar
+      <span aria-hidden="true">→</span>
+    </button>
+    <div class="splash__progress" id="splashProgress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+      <span class="splash__progress-bar" id="splashProgressBar"></span>
+    </div>
+  </div>
+
+  <!-- Página de inicio -->
+  <div id="homeApp" class="home-app" aria-hidden="true" inert>
+    <div class="home-bg" aria-hidden="true">
+      <div class="home-bg__grid"></div>
+      <div class="home-bg__glow home-bg__glow--1"></div>
+      <div class="home-bg__glow home-bg__glow--2"></div>
+    </div>
+
+    <header class="home-nav">
+      <div class="home-nav__inner">
+        <a href="index.html" class="home-nav__brand">
+          <span class="home-nav__logo" aria-hidden="true">
+            <svg width="32" height="32" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="28" height="28" rx="6" fill="currentColor" fill-opacity="0.2"/>
+              <path d="M7 10h6v6H7V10zm8 0h6v6h-6V10zM7 18h6v4H7v-4zm8 0h6v4h-6v-4z" fill="currentColor"/>
+            </svg>
+          </span>
+          <span>
+            <strong>Sistemas de Davinson</strong>
+            <small>Redes · Clase C</small>
+          </span>
+        </a>
+        <nav class="home-nav__links" aria-label="Principal">
+          <a href="#inicio">Inicio</a>
+          <a href="#caracteristicas">Qué hace</a>
+          <a href="calculadora.html" class="home-nav__cta">Calculadora</a>
+        </nav>
+        <button type="button" id="btnHomeTheme" class="home-nav__theme" aria-label="Cambiar tema claro/oscuro">
+          <span class="home-theme-icon home-theme-icon--sun">☀</span>
+          <span class="home-theme-icon home-theme-icon--moon">☽</span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section id="inicio" class="home-hero">
+        <div class="home-hero__inner">
+          <div class="home-hero__badge home-reveal" style="--d: 0">
+            <span class="home-hero__dot"></span>
+            Trabajo SENA — subredes Clase C
+          </div>
+          <h1 class="home-hero__title home-reveal" style="--d: 1">
+            Calculadora de<br>
+            <span class="home-hero__gradient">subredes IP</span>
+          </h1>
+          <p class="home-hero__desc home-reveal" style="--d: 2">
+            Pones cuántos equipos o cuántas subredes necesitas y la app hace los pasos del material:
+            máscara, CIDR, saltos y la tabla de cada subred.
+          </p>
+          <div class="home-hero__actions home-reveal" style="--d: 3">
+            <a href="calculadora.html" class="home-btn home-btn--primary">
+              Ir a la calculadora
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6"/>
+              </svg>
+            </a>
+            <a href="#caracteristicas" class="home-btn home-btn--ghost">Ver qué hace</a>
+          </div>
+          <dl class="home-hero__stats home-reveal" style="--d: 4">
+            <div>
+              <dt>Clase C</dt>
+              <dd>192 – 223</dd>
+            </div>
+            <div>
+              <dt>Red base</dt>
+              <dd>/24</dd>
+            </div>
+            <div>
+              <dt>Modos</dt>
+              <dd>Por hosts o subredes</dd>
+            </div>
+          </dl>
+        </div>
+        <div class="home-hero__visual home-reveal" style="--d: 2">
+          <div class="home-terminal">
+            <div class="home-terminal__bar">
+              <span></span><span></span><span></span>
+              <code>ejemplo — clase C</code>
+            </div>
+            <pre class="home-terminal__body"><span class="t-dim"># Por hosts (24 equipos)</span>
+<span class="t-cmd">paso 1</span>  24 + 2 = <span class="t-num">26</span>
+<span class="t-cmd">paso 2</span>  2^<span class="t-num">5</span> = <span class="t-num">32</span> ≥ 26
+<span class="t-cmd">paso 6</span>  /27 = <span class="t-ip">255.255.255.224</span>
+
+<span class="t-dim"># Por subredes (8 subredes)</span>
+<span class="t-cmd">paso 1</span>  2^<span class="t-num">3</span> = <span class="t-num">8</span>
+<span class="t-cmd">paso 4</span>  2^5 - 2 = <span class="t-num">30</span> hosts</pre>
+          </div>
+        </div>
+      </section>
+
+      <section id="caracteristicas" class="home-features">
+        <div class="home-features__head home-reveal">
+          <h2>Qué hace la aplicación</h2>
+          <p>Te ayuda con los ejercicios de subnetting del material SENA.</p>
+        </div>
+        <div class="home-features__grid">
+          <article class="home-feature-card home-reveal" style="--d: 0">
+            <div class="home-feature-card__icon" aria-hidden="true">01</div>
+            <h3>Paso a paso</h3>
+            <p>Muestra los pasos de la ficha: sumar 2, potencias de 2, bits y la máscara.</p>
+          </article>
+          <article class="home-feature-card home-reveal" style="--d: 1">
+            <div class="home-feature-card__icon" aria-hidden="true">02</div>
+            <h3>Tabla de subredes</h3>
+            <p>Lista cada subred con IP de red, usable, broadcast y los saltos.</p>
+          </article>
+          <article class="home-feature-card home-reveal" style="--d: 2">
+            <div class="home-feature-card__icon" aria-hidden="true">03</div>
+            <h3>Fácil de usar</h3>
+            <p>Eliges hosts o subredes, pones la red y listo. También tiene modo claro y oscuro.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="home-cta">
+        <div class="home-cta__box home-reveal">
+          <h2>¿Probamos un ejercicio?</h2>
+          <p>Entra a la calculadora, pon tu red 192.x.x.x y el número que pide el taller.</p>
+          <a href="calculadora.html" class="home-btn home-btn--primary home-btn--lg">
+            Abrir calculadora
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="home-footer">
+      <p>Proyecto Sistemas de Davinson — TGO en Redes · 2026</p>
+    </footer>
+  </div>
+
+  <script src="home.js"></script>
+</body>
+</html>
